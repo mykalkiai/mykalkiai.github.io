@@ -1,112 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kalki AI — Private-First Personal Computing</title>
-  <meta name="description" content="A personal assistant that keeps your data on your own computer, with streaming voice, local models and companion apps." />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalki</title>
+  <meta name="description" content="A new age begins quietly.">
+  <meta name="color-scheme" content="dark light">
+  <script src="/brand/launch/quick.js"></script>
+  <style>
+    :root { --bg: #0b0c0e; --ink: #f5f4ee; --soft: #a9a69d; --red: #d9231e; --glow: rgba(217, 35, 30, .26); --btn: #f5f4ee; --btn-ink: #0b0c0e; }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #f6f4ee; --ink: #141517; --soft: #5f5b52; --red: #b81a16; --glow: rgba(217, 35, 30, .13); --btn: #141517; --btn-ink: #f5f4ee; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto;
+      background: var(--bg); color: var(--ink); text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    main { overflow: clip; display: grid; justify-items: center; align-content: center; padding: 48px 24px 24px; }
+    .mark { position: relative; width: clamp(92px, 13vw, 132px); }
+    .mark::before {
+      content: ""; position: absolute; inset: -170%; border-radius: 50%;
+      background: radial-gradient(closest-side, var(--glow), transparent); animation: breathe 7s ease-in-out infinite;
+    }
+    .mark svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+    .ivory { fill: var(--ink); } .flame { fill: var(--red); }
+    h1, .line { position: relative; font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; }
+    h1 { margin: 36px 0 0; font-size: clamp(3.4rem, 11vw, 6.6rem); line-height: 1; letter-spacing: -.02em; }
+    .line { margin: 20px 0 44px; max-width: 24ch; font-size: clamp(1.25rem, 3.2vw, 1.7rem); line-height: 1.35; color: var(--soft); text-wrap: balance; }
+    .join {
+      position: relative; display: inline-flex; align-items: center; min-height: 52px; padding: 0 36px; border-radius: 999px;
+      background: var(--btn); color: var(--btn-ink); font-size: 1.05rem; font-weight: 600; text-decoration: none; transition: background .2s, color .2s;
+    }
+    .join:hover { background: var(--red); color: #fff; }
+    a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+    footer { position: relative; padding: 16px 24px 24px; }
+    footer a { display: inline-block; padding: 12px; color: var(--soft); font-size: .9rem; text-decoration: none; }
+    footer a:hover { color: var(--ink); text-decoration: underline; }
+    @keyframes breathe { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.04); } }
+    @media (prefers-reduced-motion: reduce) { .mark::before { animation: none; } }
+  </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">Kalki AI</div>
-      <nav>
-        <a href="#pillars">Pillars</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="https://github.com/mykalkiai">GitHub</a>
-        <a href="mailto:anurag@mykalkiai.com">Contact</a>
-      </nav>
-    </header>
-
-    <section class="hero">
-      <div>
-        <h1>Private-first personal computing at the edge.</h1>
-        <p class="lead">Run Kalki on your own computer and your data is stored there. Streaming voice, dashboards and companion apps today; an edge OS for NVIDIA Jetson is planned.</p>
-        <div class="cta">
-          <a class="btn primary" href="mailto:anurag@mykalkiai.com?subject=Kalki%20AI%20Partnership%20%2F%20Sponsorship">Sponsor &amp; Partner Inquiry</a>
-          <a class="btn" href="https://github.com/mykalkiai">Organization on GitHub</a>
-        </div>
-      </div>
-      <div class="card" aria-label="Architecture diagram">
-        <svg viewBox="0 0 360 220" width="100%" role="img" aria-label="Kalki local-first architecture">
-          <defs>
-            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#38bdf8" />
-              <stop offset="100%" stop-color="#818cf8" />
-            </linearGradient>
-          </defs>
-          <rect x="16" y="18" width="140" height="54" rx="12" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" />
-          <text x="86" y="42" fill="#f1f5f9" text-anchor="middle" font-size="12" font-weight="600">Devices &amp; Wearables</text>
-          <text x="86" y="58" fill="#94a3b8" text-anchor="middle" font-size="10">Desktop · Phone · Watch</text>
-
-          <rect x="204" y="18" width="140" height="54" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
-          <text x="274" y="42" fill="#f1f5f9" text-anchor="middle" font-size="12" font-weight="600">Stored on Device</text>
-          <text x="274" y="58" fill="#94a3b8" text-anchor="middle" font-size="10">Passwords Encrypted</text>
-
-          <rect x="16" y="138" width="140" height="54" rx="12" fill="rgba(129,140,248,0.12)" stroke="#818cf8" />
-          <text x="86" y="162" fill="#f1f5f9" text-anchor="middle" font-size="12" font-weight="600">Streaming Voice</text>
-          <text x="86" y="178" fill="#94a3b8" text-anchor="middle" font-size="10">Barge-In · Local Speech</text>
-
-          <rect x="204" y="138" width="140" height="54" rx="12" fill="rgba(56,189,248,0.12)" stroke="url(#g1)" stroke-dasharray="6 4" />
-          <text x="274" y="162" fill="#f1f5f9" text-anchor="middle" font-size="12" font-weight="600">Edge OS (Planned)</text>
-          <text x="274" y="178" fill="#94a3b8" text-anchor="middle" font-size="10">For NVIDIA Jetson</text>
-
-          <line x1="156" y1="45" x2="204" y2="45" stroke="#38bdf8" stroke-width="2" />
-          <line x1="86" y1="72" x2="86" y2="138" stroke="#818cf8" stroke-width="2" />
-          <line x1="274" y1="72" x2="274" y2="138" stroke="#34d399" stroke-width="2" stroke-dasharray="6 4" />
-          <line x1="156" y1="165" x2="204" y2="165" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4" />
-        </svg>
-      </div>
-    </section>
-
-    <section class="metrics" aria-label="Platform snapshot">
-      <div class="card"><div class="metric-val">Sealed</div><div class="metric-lbl">Health, Bank &amp; Passwords</div></div>
-      <div class="card"><div class="metric-val">5</div><div class="metric-lbl">Target Platforms</div></div>
-      <div class="card"><div class="metric-val">0</div><div class="metric-lbl">Trackers on This Site</div></div>
-      <div class="card"><div class="metric-val">Paper</div><div class="metric-lbl">Quant Modules Only</div></div>
-    </section>
-
-    <section id="pillars">
-      <h2>Platform Pillars</h2>
-      <div class="grid">
-        <div class="card">
-          <span class="pill">Active · Beta</span>
-          <h3>Core Platform &amp; Local Storage</h3>
-          <p>Your data is stored on the computer that runs Kalki. Health, bank, password and email records are also encrypted there; notes, diary and money entries are not yet.</p>
-        </div>
-        <div class="card">
-          <span class="pill">Planned</span>
-          <h3>Edge OS for Jetson</h3>
-          <p>Planned: an edge OS for NVIDIA Jetson, with safe updates and rollback. Today Kalki answers with a local model through Ollama, or with Claude or another hosted model when one is set up on your computer.</p>
-        </div>
-        <div class="card">
-          <span class="pill">Virtual Money Only</span>
-          <h3>Quantitative Markets &amp; Sports Analytics</h3>
-          <p>Separate research projects, not part of the Kalki app: a paper-trading simulator for Indian and US shares, and football forecasting with virtual stakes.</p>
-        </div>
-        <div class="card">
-          <span class="pill">Spec &amp; Roadmap</span>
-          <h3>Decentralized Privacy &amp; Hybrid PQC</h3>
-          <p>Planned: end-to-end encrypted sync and a group relay. An early device-link prototype already uses hybrid post-quantum key exchange and dual signatures.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="roadmap">
-      <h2>Roadmap Phases (Planned Work)</h2>
-      <div class="grid">
-        <div class="card"><h3>Phase 1 · Core Release &amp; Hardening</h3><p>Verified desktop and mobile binaries, secret scanning, and store distribution readiness.</p></div>
-        <div class="card"><h3>Phase 2 · Wearables, Voice &amp; Edge OS</h3><p>Glanceable UI overhaul, low-latency streaming voice, watch/glasses pairing, and compact-model benchmarks.</p></div>
-        <div class="card"><h3>Phase 3 · Decentralized Sync &amp; PQC</h3><p>Private relay architecture, verifiable identity roots, and hybrid X25519 + ML-KEM-768 upgrade path.</p></div>
-        <div class="card"><h3>Phase 4 · Outreach &amp; Sponsors</h3><p>Partner demos, institutional outreach, and field deployment validation under mykalkiai.com.</p></div>
-      </div>
-    </section>
-
-    <footer>
-      <div>© 2026 Kalki AI · Founded by Anurag Manoj Pandey</div>
-      <div>Security &amp; Inquiries: <a href="mailto:anurag@mykalkiai.com" style="color:#38bdf8;text-decoration:none">anurag@mykalkiai.com</a></div>
-    </footer>
-  </div>
+  <main>
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="14 6 36 54">
+        <path class="ivory" d="M16 14 L25 11.5 L27.5 34.5 C28 39.8 30 42 32 42 C34 42 36 39.8 36.5 34.5 L39 11.5 L48 14 L43.5 39.5 C42.7 43.8 40 46 36.2 47.4 C34.3 48.1 33 49.4 32 51.2 C31 49.4 29.7 48.1 27.8 47.4 C24 46 21.3 43.8 20.5 39.5 Z"/>
+        <path d="M24.7 13 L27.1 34.6 C27.7 40.5 29.8 42.9 32 42.9 C34.2 42.9 36.3 40.5 36.9 34.6 L39.3 13" fill="none" stroke="#c8a23e" stroke-width="1.05" stroke-linecap="round"/>
+        <path class="flame" d="M32 7 L35.6 34.2 C35.8 36.8 34.3 39.4 32 39.4 C29.7 39.4 28.2 36.8 28.4 34.2 Z"/>
+        <circle class="ivory" cx="32" cy="56" r="2.9"/>
+      </svg>
+    </div>
+    <h1>Kalki</h1>
+    <p class="line">A new age begins quietly.</p>
+    <a class="join" href="https://app.kalkiaiofficial.com/join#seen">Sign up</a>
+  </main>
+  <footer>
+    <a href="https://www.kalkiaiofficial.com/privacy/">Privacy</a>
+    <a href="mailto:support&#64;mykalkiai.com">Contact</a>
+  </footer>
 </body>
 </html>
